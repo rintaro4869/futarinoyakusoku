@@ -16,14 +16,12 @@ const CONTENT: Record<Lang, {
   pageTitle: string
   title: string
   intro: string
-  analyticsSettings: string
   sections: { title: string; body: string[] }[]
 }> = {
   ja: {
     pageTitle: 'プライバシーポリシー | Pairlog',
     title: 'プライバシーポリシー',
     intro: 'Pairlog は、ふたりの約束を安心して記録できることを大切にしています。このページでは、アプリ内で扱う情報と、その使い方をわかりやすくまとめています。',
-    analyticsSettings: '公開ページの計測設定を変更',
     sections: [
       {
         title: '1. 取得する情報',
@@ -49,15 +47,14 @@ const CONTENT: Record<Lang, {
       {
         title: '4. データ削除',
         body: [
-          'アプリ内の「設定」から、アカウント、共有記録、ペア情報を削除できます。',
-          '削除後はログインやパスワード再設定に使う情報も無効になります。',
+          'サービス終了に伴い、本番データベースに保存されていたアカウント情報と記録を削除しました。ログインやアプリからのアカウント操作は利用できません。',
+          '端末内に保存されたデータは端末に残る場合があります。',
         ],
       },
       {
         title: '5. 公開ページのアクセス解析',
         body: [
-          '同意した場合に限り、公開案内ページでGoogle Analyticsを使い、ページ閲覧、セッションやApp Storeへの移動などの利用状況を計測します。Googleへ閲覧情報が送信されます。',
-          'Webサイトのログイン後画面やふたりの記録は計測対象に含めません。下のボタンから同意を変更できます。',
+          'サービス提供中は、同意を得た場合に公開案内ページの利用状況をGoogle Analyticsで計測していました。終了案内サイトではこの計測を停止しました。',
         ],
       },
       {
@@ -70,7 +67,7 @@ const CONTENT: Record<Lang, {
       {
         title: '7. お問い合わせ',
         body: [
-          'プライバシーに関するお問い合わせは、アプリ配信ページまたは案内済みの連絡先からご連絡ください。',
+          'プライバシーに関するお問い合わせは、これまでにご案内した連絡先をご利用ください。',
         ],
       },
     ],
@@ -80,7 +77,6 @@ const CONTENT: Record<Lang, {
     pageTitle: 'Privacy Policy | Pairlog',
     title: 'Privacy Policy',
     intro: 'Pairlog is committed to keeping your shared memories safe. This page explains what information the app handles and how it is used.',
-    analyticsSettings: 'Change public-page analytics settings',
     sections: [
       {
         title: '1. Information We Collect',
@@ -106,15 +102,14 @@ const CONTENT: Record<Lang, {
       {
         title: '4. Data Deletion',
         body: [
-          'You can delete your account, shared records, and pair information from "Settings" in the app.',
-          'After deletion, information used for login and password resets will also be invalidated.',
+          'After the service shut down, we deleted the account information and records stored in the production database. Signing in and managing your account in the app are no longer available.',
+          'Data saved on your device may remain there.',
         ],
       },
       {
         title: '5. Public-page Analytics',
         body: [
-          'Only with your consent, we use Google Analytics on public information pages to measure activity such as page views, sessions, and visits to the App Store. Browsing information is sent to Google.',
-          'Signed-in website screens and your shared records are excluded. You can change your choice using the button below.',
+          'While Pairlog was available, we used Google Analytics to measure visits to our public pages with your consent. This tracking has been removed from the shutdown site.',
         ],
       },
       {
@@ -127,7 +122,7 @@ const CONTENT: Record<Lang, {
       {
         title: '7. Contact',
         body: [
-          'For privacy-related inquiries, please contact us through the app\'s distribution page or the contact information provided.',
+          'For privacy inquiries, please use any contact details previously provided to you.',
         ],
       },
     ],
@@ -137,7 +132,6 @@ const CONTENT: Record<Lang, {
     pageTitle: '개인정보 처리방침 | Pairlog',
     title: '개인정보 처리방침',
     intro: 'Pairlog는 두 사람의 소중한 기록을 안전하게 보관하는 것을 중요하게 생각합니다. 이 페이지에서는 앱에서 다루는 정보와 그 사용 방법을 안내합니다.',
-    analyticsSettings: '공개 페이지 분석 설정 변경',
     sections: [
       {
         title: '1. 수집하는 정보',
@@ -163,15 +157,14 @@ const CONTENT: Record<Lang, {
       {
         title: '4. 데이터 삭제',
         body: [
-          '앱 내 「설정」에서 계정, 공유 기록, 페어 정보를 삭제할 수 있습니다.',
-          '삭제 후에는 로그인 및 비밀번호 재설정에 사용되는 정보도 무효화됩니다.',
+          '서비스 종료에 따라 운영 데이터베이스에 저장된 계정 정보와 기록을 삭제했습니다. 로그인하거나 앱에서 계정을 관리할 수 없습니다.',
+          '기기에 저장된 데이터는 기기에 남아 있을 수 있습니다.',
         ],
       },
       {
         title: '5. 공개 페이지 분석',
         body: [
-          '동의한 경우에만 공개 안내 페이지에서 Google Analytics로 페이지 조회, 세션 및 App Store 이동 등의 이용 현황을 측정하며, 방문 정보가 Google에 전송됩니다.',
-          '웹사이트의 로그인 후 화면과 두 사람의 기록은 측정하지 않습니다. 아래 버튼에서 동의를 변경할 수 있습니다.',
+          '서비스 운영 중에는 동의한 경우에 한해 Google Analytics로 공개 페이지 이용 현황을 측정했습니다. 종료 안내 사이트에서는 해당 측정을 중단했습니다.',
         ],
       },
       {
@@ -184,7 +177,7 @@ const CONTENT: Record<Lang, {
       {
         title: '7. 문의',
         body: [
-          '개인정보와 관련된 문의는 앱 배포 페이지 또는 안내된 연락처로 문의해 주세요.',
+          '개인정보 관련 문의는 이전에 안내받은 연락처를 이용해 주세요.',
         ],
       },
     ],
@@ -194,7 +187,6 @@ const CONTENT: Record<Lang, {
     pageTitle: '隱私權政策 | Pairlog',
     title: '隱私權政策',
     intro: 'Pairlog 致力於安全地保存兩人的記錄。本頁面說明應用程式處理的資訊及其使用方式。',
-    analyticsSettings: '變更公開頁面分析設定',
     sections: [
       {
         title: '1. 收集的資訊',
@@ -220,15 +212,14 @@ const CONTENT: Record<Lang, {
       {
         title: '4. 資料刪除',
         body: [
-          '您可以在應用程式內的「設定」中刪除帳戶、共享記錄及配對資訊。',
-          '刪除後，用於登入及密碼重設的資訊也將失效。',
+          '服務結束後，我們已刪除正式資料庫中的帳戶資訊與記錄。登入與應用程式內的帳戶管理已停止。',
+          '儲存在裝置上的資料可能仍會保留在裝置上。',
         ],
       },
       {
         title: '5. 公開頁面分析',
         body: [
-          '僅在您同意後，我們才會在公開介紹頁面使用 Google Analytics 衡量頁面瀏覽、工作階段及前往 App Store 等使用情況。瀏覽資訊會傳送給 Google。',
-          '網站的登入後頁面及兩人的記錄不會被追蹤。您可以使用下方按鈕變更選擇。',
+          '服務提供期間，我們在取得同意後使用 Google Analytics 分析公開頁面的使用情況。服務結束公告網站已停止這項分析。',
         ],
       },
       {
@@ -241,7 +232,7 @@ const CONTENT: Record<Lang, {
       {
         title: '7. 聯絡方式',
         body: [
-          '如有隱私相關問題，請透過應用程式發布頁面或已提供的聯絡資訊與我們聯繫。',
+          '如有隱私相關問題，請使用先前提供的聯絡資訊。',
         ],
       },
     ],
@@ -251,7 +242,6 @@ const CONTENT: Record<Lang, {
     pageTitle: '隐私政策 | Pairlog',
     title: '隐私政策',
     intro: 'Pairlog 致力于安全地保存两人的记录。本页面说明应用程序处理的信息及其使用方式。',
-    analyticsSettings: '更改公开页面分析设置',
     sections: [
       {
         title: '1. 收集的信息',
@@ -277,15 +267,14 @@ const CONTENT: Record<Lang, {
       {
         title: '4. 数据删除',
         body: [
-          '您可以在应用程序内的「设置」中删除账户、共享记录及配对信息。',
-          '删除后，用于登录及密码重置的信息也将失效。',
+          '服务结束后，我们已删除生产数据库中的账户信息和记录。登录与应用内的账户管理功能已停止。',
+          '保存在设备上的数据可能仍会留在设备上。',
         ],
       },
       {
         title: '5. 公开页面分析',
         body: [
-          '仅在您同意后，我们才会在公开介绍页面使用 Google Analytics 衡量页面浏览、会话及前往 App Store 等使用情况。浏览信息会发送给 Google。',
-          '网站的登录后页面及两人的记录不会被追踪。您可以使用下方按钮更改选择。',
+          '服务运营期间，我们在获得同意后使用 Google Analytics 分析公开页面的使用情况。服务结束公告网站已停止这项分析。',
         ],
       },
       {
@@ -298,7 +287,7 @@ const CONTENT: Record<Lang, {
       {
         title: '7. 联系方式',
         body: [
-          '如有隐私相关问题，请通过应用程序发布页面或已提供的联系方式与我们联系。',
+          '如有隐私相关问题，请使用之前提供的联系方式。',
         ],
       },
     ],
@@ -362,13 +351,6 @@ export default function PrivacyPage() {
             </section>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => window.dispatchEvent(new Event('pairlog-analytics-settings'))}
-          className="mt-6 rounded-full border border-[#d45b8b] px-5 py-2 text-sm font-semibold text-[#d45b8b]"
-        >
-          {c.analyticsSettings}
-        </button>
       </div>
     </main>
   )

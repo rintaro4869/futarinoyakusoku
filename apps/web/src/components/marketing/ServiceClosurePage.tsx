@@ -1,8 +1,8 @@
 const notice = {
   "ja": {
     "title": "Pairlog サービス終了のお知らせ",
-    "first": "Pairlogは、2026年12月7日（月）23:59（日本時間）をもってサービスを終了する予定です。終了後は、ログイン、サーバーに保存された日記や約束の閲覧・追加、ペア間の同期ができなくなります。",
-    "second": "サービス終了後、Pairlogのサーバーに保存されているアカウント情報と記録を削除します。終了に伴う一括書き出し機能の提供はありません。",
+    "first": "Pairlogは2026年12月11日（日本時間）にサービスを終了しました。 ログイン、サーバー上の日記や約束の閲覧・追加、ペア間の同期は利用できません。",
+    "second": "本番データベースに保存されていたアカウント情報と記録を削除しました。端末内に保存されているデータは、端末に残る場合があります。",
     "thanks": "これまでPairlogをご利用いただき、ありがとうございました。",
     "language": "English",
     "alternative": "/en/",
@@ -10,9 +10,9 @@ const notice = {
     "privacy": "プライバシーポリシー"
   },
   "en": {
-    "title": "Pairlog is shutting down",
-    "first": "Pairlog is scheduled to shut down on December 7, 2026 at 11:59 p.m. Japan Standard Time (2:59 p.m. UTC). After shutdown, you will no longer be able to sign in, view or add diary entries and promises stored on Pairlog’s servers, or sync with your partner.",
-    "second": "We will delete the account information and records stored on Pairlog’s servers after the service closes. Pairlog will not offer a bulk export feature as part of the shutdown.",
+    "title": "Pairlog has shut down",
+    "first": "Pairlog shut down on December 11, 2026 (Japan Standard Time). Signing in, viewing or adding diaries and promises stored on the server, and syncing with your partner are no longer available.",
+    "second": "Account information and records stored in Pairlog’s production database were deleted. Data saved on your device may remain there.",
     "thanks": "Thank you for using Pairlog.",
     "language": "日本語",
     "alternative": "/",

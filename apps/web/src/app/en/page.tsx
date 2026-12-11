@@ -4,10 +4,10 @@ import { getLandingMetadata } from '@/lib/marketing'
 
 export const metadata: Metadata = {
   ...getLandingMetadata('en'),
-  title: 'Pairlog is shutting down',
-  description: 'Pairlog is scheduled to shut down on December 7, 2026 at 11:59 p.m. Japan Standard Time.',
-  openGraph: { title: 'Pairlog is shutting down' },
-  twitter: { title: 'Pairlog is shutting down' },
+  title: 'Pairlog has shut down',
+  description: 'Pairlog shut down on December 11, 2026 (Japan Standard Time).',
+  openGraph: { title: 'Pairlog has shut down' },
+  twitter: { title: 'Pairlog has shut down' },
 }
 
 export default function Page() {
