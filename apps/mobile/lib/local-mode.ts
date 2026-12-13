@@ -34,10 +34,14 @@ export async function setLocalRules(userId: string | null, rules: Rule[]): Promi
 
 export async function getLocalEvents(userId: string | null): Promise<Event[]> {
   const raw = await SecureStore.getItemAsync(scopedKey(KEY_LOCAL_EVENTS, userId))
-  return safeParseArray<Event>(raw).map((event) => ({
-    ...event,
-    memo: event.memo ?? null,
-  }))
+  // JSON.parse gives this call its own array. Normalize old records before exposing it.
+  const events = safeParseArray<Event>(raw)
+  for (let i = 0; i < events.length; i++) {
+    const event = events[i]
+    if (typeof event === 'object' && !Array.isArray(event)) event.memo ??= null
+    else events[i] = { ...event, memo: event.memo ?? null }
+  }
+  return events
 }
 
 export async function setLocalEvents(userId: string | null, events: Event[]): Promise<void> {

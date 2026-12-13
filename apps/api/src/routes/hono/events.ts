@@ -207,17 +207,23 @@ export function eventRoutes(app: Hono<{ Variables: Variables }>) {
     const coupleId = c.req.param('couple_id')
     const status = c.req.query('status')
 
-    const membership = await prisma.membership.findFirst({ where: { coupleId, userId, leftAt: null } })
+    const membership = await prisma.membership.findFirst({
+      where: { coupleId, userId, leftAt: null },
+      select: { userId: true },
+    })
     if (!membership) return c.json(makeError('FORBIDDEN'), 403)
 
     const events = await prisma.ruleEvent.findMany({
       where: { coupleId, ...(status && { status: status as 'pending' | 'approved' | 'rejected' | 'expired' }) },
       orderBy: { createdAt: 'desc' },
+      select: { id: true, ruleId: true, status: true, reportType: true, note: true, memo: true, createdAt: true },
     })
-    const ruleIds = Array.from(new Set(events.map((event) => event.ruleId)))
-    const occurrenceActions = ruleIds.length > 0
+    const ruleIds = new Set<string>()
+    for (const event of events) ruleIds.add(event.ruleId)
+    const occurrenceActions = ruleIds.size > 0
       ? await prisma.ruleOccurrenceAction.findMany({
-          where: { ruleId: { in: ruleIds }, actionType: 'recorded' },
+          where: { ruleId: { in: Array.from(ruleIds) }, actionType: 'recorded' },
+          select: { note: true, occurrenceDate: true },
         })
       : []
     const occurredOnMap = new Map<string, Date>()

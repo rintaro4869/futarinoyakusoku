@@ -64,11 +64,15 @@ function safeNum(v: unknown, fallback = 0): number {
 
 function buildLocalSummary(rules: Rule[], events: Event[]): HomeSummary {
   const counts = new Map<string, number>()
+  const byId = new Map<string, Rule>()
+  for (const rule of rules) {
+    if (!byId.has(rule.id)) byId.set(rule.id, rule)
+  }
   let myThankYou = 0
   let myPromise = 0
 
   for (const event of events) {
-    const rule = rules.find((item) => item.id === event.rule_id)
+    const rule = byId.get(event.rule_id)
     if (!rule) continue
     counts.set(rule.id, (counts.get(rule.id) ?? 0) + 1)
     if (rule.mode === 'routine') myPromise += safeNum(rule.point_value, 10)
@@ -200,12 +204,16 @@ export default function HomeScreen() {
     else setLoading(true)
     setError(null)
     try {
+      // Share this read only within this refresh. A change of account always starts a new read.
+      const rulesSource = (coupleId
+        ? getRules(coupleId).then((data) => data.items)
+        : getLocalRules(userId)
+      ).then((items) => items.filter((rule) => rule.active))
       const summarySource = coupleId
         ? getHomeSummary(coupleId)
-        : Promise.all([getLocalRules(userId), getLocalEvents(userId)]).then(([localRules, localEvents]) =>
-            buildLocalSummary(localRules.filter((rule) => rule.active), localEvents)
+        : Promise.all([rulesSource, getLocalEvents(userId)]).then(([localRules, localEvents]) =>
+            buildLocalSummary(localRules, localEvents)
           )
-      const rulesSource = coupleId ? getRules(coupleId).then((data) => data.items) : getLocalRules(userId)
       const [summaryResult, rulesResult, rewardsResult, seenUnlocksResult] = await Promise.allSettled([
         summarySource,
         rulesSource,
@@ -226,7 +234,7 @@ export default function HomeScreen() {
       }
 
       if (rulesResult.status === 'fulfilled') {
-        setRules(rulesResult.value.filter((r) => r.active))
+        setRules(rulesResult.value)
         setRulesLoaded(true)
       } else {
         setRulesLoaded(false)

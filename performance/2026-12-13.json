@@ -1,0 +1,358 @@
+{
+  "date_jst": "2026-12-13",
+  "base": "40e2741753",
+  "machine": "macOS arm64, 8 GiB RAM",
+  "method": "Fresh processes, alternating old/new order per pair. Median across runs unless otherwise labelled.",
+  "projected": {
+    "before": {
+      "node": "v24.13.0",
+      "homeLocal100": {
+        "median_ms": 0.03721,
+        "cpu_ms": 0.11733,
+        "sampled_heap": 24579032
+      },
+      "month100": {
+        "median_ms": 0.32596,
+        "cpu_ms": 0.81611,
+        "sampled_heap": 30616848,
+        "evaluations": 450
+      },
+      "select30_100": {
+        "median_ms": 0.32633,
+        "cpu_ms": 0.78886,
+        "sampled_heap": 27434120
+      },
+      "home100": {
+        "median_ms": 0.14867,
+        "cpu_ms": 0.46933,
+        "sampled_heap": 24804024,
+        "queries": 11,
+        "result_rows": 40
+      },
+      "weekly-summary100": {
+        "median_ms": 0.16067,
+        "cpu_ms": 0.50233,
+        "sampled_heap": 25171872,
+        "queries": 6,
+        "result_rows": 122
+      },
+      "storage100": {
+        "median_ms": 0.03092,
+        "cpu_ms": 0.04911,
+        "sampled_heap": 25076976
+      },
+      "load100": {
+        "median_ms": 0.08387,
+        "cpu_ms": 0.40578,
+        "sampled_heap": 25402712,
+        "read_count": 3
+      },
+      "history100": {
+        "median_ms": 0.41233,
+        "cpu_ms": 1.0694,
+        "sampled_heap": 26303760,
+        "db_values": 1502
+      },
+      "homeLocal20000": {
+        "median_ms": 10.82713,
+        "cpu_ms": 12.09111,
+        "sampled_heap": 36889480
+      },
+      "month20000": {
+        "median_ms": 16.05338,
+        "cpu_ms": 19.16889,
+        "sampled_heap": 37647064,
+        "evaluations": 9000
+      },
+      "select30_20000": {
+        "median_ms": 43.16221,
+        "cpu_ms": 44.70414,
+        "sampled_heap": 44347216
+      },
+      "home20000": {
+        "median_ms": 12.69496,
+        "cpu_ms": 13.18844,
+        "sampled_heap": 46239984,
+        "queries": 11,
+        "result_rows": 6673
+      },
+      "weekly-summary20000": {
+        "median_ms": 22.68604,
+        "cpu_ms": 23.75633,
+        "sampled_heap": 58762808,
+        "queries": 6,
+        "result_rows": 24002
+      },
+      "storage20000": {
+        "median_ms": 5.32983,
+        "cpu_ms": 6.31244,
+        "sampled_heap": 62669432
+      },
+      "load20000": {
+        "median_ms": 16.33012,
+        "cpu_ms": 17.58589,
+        "sampled_heap": 65996160,
+        "read_count": 3
+      },
+      "history20000": {
+        "median_ms": 70.11388,
+        "cpu_ms": 85.7438,
+        "sampled_heap": 139900512,
+        "db_values": 300004
+      },
+      "whole_process": {
+        "rss_bytes": 381435904,
+        "cpu_ms": 2669.207,
+        "wall_ms": 2178.657
+      }
+    },
+    "after": {
+      "node": "v24.13.0",
+      "homeLocal100": {
+        "median_ms": 0.02017,
+        "cpu_ms": 0.05633,
+        "sampled_heap": 24532624
+      },
+      "month100": {
+        "median_ms": 0.0685,
+        "cpu_ms": 0.35622,
+        "sampled_heap": 24969944,
+        "evaluations": 10
+      },
+      "select30_100": {
+        "median_ms": 0.26588,
+        "cpu_ms": 0.82429,
+        "sampled_heap": 28399432
+      },
+      "home100": {
+        "median_ms": 0.14375,
+        "cpu_ms": 0.49333,
+        "sampled_heap": 24802896,
+        "queries": 7,
+        "result_rows": 10
+      },
+      "weekly-summary100": {
+        "median_ms": 0.12158,
+        "cpu_ms": 0.44878,
+        "sampled_heap": 24863448,
+        "queries": 5,
+        "result_rows": 12
+      },
+      "storage100": {
+        "median_ms": 0.03163,
+        "cpu_ms": 0.11989,
+        "sampled_heap": 25079168
+      },
+      "load100": {
+        "median_ms": 0.06125,
+        "cpu_ms": 0.377,
+        "sampled_heap": 25276856,
+        "read_count": 2
+      },
+      "history100": {
+        "median_ms": 0.35642,
+        "cpu_ms": 0.9876,
+        "sampled_heap": 26076000,
+        "db_values": 834
+      },
+      "homeLocal20000": {
+        "median_ms": 1.11092,
+        "cpu_ms": 2.59356,
+        "sampled_heap": 36122080
+      },
+      "month20000": {
+        "median_ms": 4.45292,
+        "cpu_ms": 6.31078,
+        "sampled_heap": 43562840,
+        "evaluations": 200
+      },
+      "select30_20000": {
+        "median_ms": 4.97671,
+        "cpu_ms": 8.45086,
+        "sampled_heap": 45325920
+      },
+      "home20000": {
+        "median_ms": 12.40238,
+        "cpu_ms": 12.83833,
+        "sampled_heap": 29102664,
+        "queries": 7,
+        "result_rows": 10
+      },
+      "weekly-summary20000": {
+        "median_ms": 11.88496,
+        "cpu_ms": 12.37589,
+        "sampled_heap": 29109144,
+        "queries": 5,
+        "result_rows": 12
+      },
+      "storage20000": {
+        "median_ms": 4.89887,
+        "cpu_ms": 5.97311,
+        "sampled_heap": 51735160
+      },
+      "load20000": {
+        "median_ms": 6.10417,
+        "cpu_ms": 7.70011,
+        "sampled_heap": 52780680,
+        "read_count": 2
+      },
+      "history20000": {
+        "median_ms": 54.9155,
+        "cpu_ms": 70.9122,
+        "sampled_heap": 116478584,
+        "db_values": 166668
+      },
+      "whole_process": {
+        "rss_bytes": 333283328,
+        "cpu_ms": 1717.352,
+        "wall_ms": 1274.15
+      }
+    },
+    "repeats": 5,
+    "entry": "performance/benchmark.cjs",
+    "host": "macOS arm64",
+    "node": "24.13.0"
+  },
+  "grouped": {
+    "before": {
+      "node": "v24.13.0",
+      "homeLocal100": {
+        "median_ms": 0.03737,
+        "cpu_ms": 0.09744,
+        "sampled_heap": 25876408
+      },
+      "month100": {
+        "median_ms": 0.37608,
+        "cpu_ms": 0.874,
+        "sampled_heap": 30550784,
+        "evaluations": 450
+      },
+      "select30_100": {
+        "median_ms": 0.32787,
+        "cpu_ms": 0.78286,
+        "sampled_heap": 27260064
+      },
+      "home100": {
+        "median_ms": 0.16233,
+        "cpu_ms": 0.49911,
+        "sampled_heap": 24696200,
+        "queries": 11,
+        "result_rows": 40
+      },
+      "weekly-summary100": {
+        "median_ms": 0.16554,
+        "cpu_ms": 0.51344,
+        "sampled_heap": 25050336,
+        "queries": 6,
+        "result_rows": 122
+      },
+      "homeLocal20000": {
+        "median_ms": 10.31179,
+        "cpu_ms": 11.56244,
+        "sampled_heap": 36333344
+      },
+      "month20000": {
+        "median_ms": 16.86667,
+        "cpu_ms": 20.01711,
+        "sampled_heap": 45066952,
+        "evaluations": 9000
+      },
+      "select30_20000": {
+        "median_ms": 45.28033,
+        "cpu_ms": 46.47229,
+        "sampled_heap": 43806936
+      },
+      "home20000": {
+        "median_ms": 12.86129,
+        "cpu_ms": 13.25856,
+        "sampled_heap": 45658328,
+        "queries": 11,
+        "result_rows": 6673
+      },
+      "weekly-summary20000": {
+        "median_ms": 24.20337,
+        "cpu_ms": 24.87022,
+        "sampled_heap": 58170480,
+        "queries": 6,
+        "result_rows": 24002
+      },
+      "whole_process": {
+        "rss_bytes": 188121088,
+        "cpu_ms": 1674.112,
+        "wall_ms": 1408.608
+      }
+    },
+    "after": {
+      "node": "v24.13.0",
+      "homeLocal100": {
+        "median_ms": 0.01992,
+        "cpu_ms": 0.06678,
+        "sampled_heap": 25796640
+      },
+      "month100": {
+        "median_ms": 0.08725,
+        "cpu_ms": 0.44967,
+        "sampled_heap": 26424808,
+        "evaluations": 10
+      },
+      "select30_100": {
+        "median_ms": 0.25504,
+        "cpu_ms": 0.90557,
+        "sampled_heap": 28337272
+      },
+      "home100": {
+        "median_ms": 0.14604,
+        "cpu_ms": 0.50033,
+        "sampled_heap": 24691104,
+        "queries": 7,
+        "result_rows": 10
+      },
+      "weekly-summary100": {
+        "median_ms": 0.13346,
+        "cpu_ms": 0.52489,
+        "sampled_heap": 24776032,
+        "queries": 5,
+        "result_rows": 16
+      },
+      "homeLocal20000": {
+        "median_ms": 1.2785,
+        "cpu_ms": 2.35967,
+        "sampled_heap": 34765320
+      },
+      "month20000": {
+        "median_ms": 6.95812,
+        "cpu_ms": 9.05544,
+        "sampled_heap": 35181864,
+        "evaluations": 200
+      },
+      "select30_20000": {
+        "median_ms": 5.3,
+        "cpu_ms": 8.49871,
+        "sampled_heap": 36475368
+      },
+      "home20000": {
+        "median_ms": 12.82171,
+        "cpu_ms": 13.14422,
+        "sampled_heap": 28520048,
+        "queries": 7,
+        "result_rows": 10
+      },
+      "weekly-summary20000": {
+        "median_ms": 13.63196,
+        "cpu_ms": 14.00111,
+        "sampled_heap": 28561856,
+        "queries": 5,
+        "result_rows": 16
+      },
+      "whole_process": {
+        "rss_bytes": 152813568,
+        "cpu_ms": 986.509,
+        "wall_ms": 746.069
+      }
+    },
+    "repeats": 5,
+    "entry": "performance/benchmark.cjs",
+    "host": "macOS arm64",
+    "node": "24.13.0"
+  }
+}

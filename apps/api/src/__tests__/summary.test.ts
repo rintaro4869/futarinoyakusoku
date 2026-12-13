@@ -49,6 +49,8 @@ describe('GET /api/v1/couples/:id/home', () => {
     const prisma = new PrismaClient() as any
     delete prisma.$queryRawUnsafe
     delete prisma.$executeRawUnsafe
+    delete prisma.pointLedger.groupBy
+    delete prisma.ruleEvent.groupBy
     resetRuleCompatCacheForTests()
   })
 
@@ -80,12 +82,11 @@ describe('GET /api/v1/couples/:id/home', () => {
 
     prisma.membership.findFirst
       .mockResolvedValueOnce({ coupleId: TEST_COUPLE_ID, userId: TEST_USER_ID, leftAt: null, displayName: 'わたし' })
-      .mockResolvedValueOnce({ coupleId: TEST_COUPLE_ID, userId: TEST_USER_ID, leftAt: null, displayName: 'わたし' })
       .mockResolvedValueOnce({ coupleId: TEST_COUPLE_ID, userId: TEST_PARTNER_ID, leftAt: null, displayName: '相手' })
-    prisma.pointLedger.aggregate.mockResolvedValue({ _sum: { points: 0 } })
+    prisma.pointLedger.groupBy = vi.fn().mockResolvedValue([])
     prisma.ruleEvent.count.mockResolvedValue(0)
     prisma.repairAction.count.mockResolvedValue(0)
-    prisma.ruleEvent.findMany.mockResolvedValue([{ ruleId: TEST_RULE_ID }])
+    prisma.ruleEvent.groupBy = vi.fn().mockResolvedValue([{ ruleId: TEST_RULE_ID, _count: { _all: 1 } }])
 
     const res = await app.request(`/api/v1/couples/${TEST_COUPLE_ID}/home`, {
       headers: { Authorization: `Bearer ${token}` },
@@ -94,6 +95,9 @@ describe('GET /api/v1/couples/:id/home', () => {
     expect(res.status).toBe(200)
     const body = await res.json() as any
 
+    expect(body.my_name).toBe('わたし')
+    expect(body.partner_name).toBe('相手')
+    expect(prisma.membership.findFirst).toHaveBeenCalledTimes(2)
     expect(body.rules).toHaveLength(1)
     expect(body.rules[0]).toEqual(
       expect.objectContaining({

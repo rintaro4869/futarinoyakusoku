@@ -53,18 +53,17 @@ function toLocalDateKey(date: Date): string {
   return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`
 }
 
-function getEventDateKey(event: Event): string {
-  if (event.occurred_on) return event.occurred_on
-  return toLocalDateKey(new Date(event.created_at))
-}
-
 function getEventDateParts(event: Event) {
   if (event.occurred_on) {
-    const [year, month, day] = event.occurred_on.split('-').map((value) => Number(value))
-    return { year, month: month - 1, day }
+    const key = event.occurred_on
+    if (/^\d{4}-\d{2}-\d{2}$/.test(key)) {
+      return { year: Number(key.slice(0, 4)), month: Number(key.slice(5, 7)) - 1, day: Number(key.slice(8)), key }
+    }
+    const [year, month, day] = key.split('-').map(Number)
+    return { year, month: month - 1, day, key }
   }
   const date = new Date(event.created_at)
-  return { year: date.getFullYear(), month: date.getMonth(), day: date.getDate() }
+  return { year: date.getFullYear(), month: date.getMonth(), day: date.getDate(), key: toLocalDateKey(date) }
 }
 
 function isFutureDate(date: Date): boolean {
@@ -184,69 +183,58 @@ export default function CalendarTab() {
   const firstDayIndex = getFirstDayOfMonth(calYear, calMonth)
   const isCurrentMonth = now.getFullYear() === calYear && now.getMonth() === calMonth
 
-  // ドット表示用：実際の記録（イベント）に基づく
-  const recordedDates = useMemo(() => {
-    const result: Record<number, { routine: boolean; adhoc: boolean }> = {}
-    const ruleModeMap = new Map(rules.map((rule) => [rule.id, rule.mode]))
-    for (const event of events) {
-      const eventDate = getEventDateParts(event)
-      if (eventDate.year === calYear && eventDate.month === calMonth) {
-        const day = eventDate.day
-        if (!result[day]) result[day] = { routine: false, adhoc: false }
-        const mode = ruleModeMap.get(event.rule_id)
-        if (mode === 'routine') result[day].routine = true
-        else result[day].adhoc = true
-      }
+  const { ruleById, ruleModeMap } = useMemo(() => {
+    const ruleById = new Map<string, Rule>()
+    const ruleModeMap = new Map<string, Rule['mode']>()
+    for (const rule of rules) {
+      if (!ruleById.has(rule.id)) ruleById.set(rule.id, rule)
+      ruleModeMap.set(rule.id, rule.mode)
     }
-    return result
-  }, [events, rules, calYear, calMonth])
+    return { ruleById, ruleModeMap }
+  }, [rules])
 
-  // 日付選択時に表示するルール：スケジュールに基づく
-  const markedDates = useMemo(() => {
-    const result: Record<number, Rule[]> = {}
-    for (let d = 1; d <= daysInMonth; d++) {
-      const targetDate = new Date(calYear, calMonth, d)
-      result[d] = rules.filter((r) => isRuleActiveOnDate(r.objective, r.mode, targetDate, r.start_date, {
-        recurrenceType: r.recurrence_type,
-        recurrenceInterval: r.recurrence_interval,
-        daysOfWeek: r.days_of_week,
-        dayOfMonth: r.day_of_month,
-      }))
-    }
-    return result
-  }, [rules, calYear, calMonth, daysInMonth])
-
-  // 表示中の月の実際の記録数を集計
-  const thisMonthStats = useMemo(() => {
-    const ruleModeMap = new Map(rules.map((r) => [r.id, r.mode]))
+  // ドット・月別件数・選択日の記録を同じ走査で作り、当月分だけを保持する。
+  const { recordedDates, eventsByDate, thisMonthStats } = useMemo(() => {
+    const recordedDates: Record<number, { routine: boolean; adhoc: boolean }> = {}
+    const eventsByDate = new Map<string, Event[]>()
     let routineCount = 0
     let adhocCount = 0
     for (const event of events) {
-      const eventDate = getEventDateParts(event)
-      if (eventDate.year === calYear && eventDate.month === calMonth) {
-        const mode = ruleModeMap.get(event.rule_id)
-        if (mode === 'routine') routineCount++
-        else adhocCount++
+      const { year, month, day, key } = getEventDateParts(event)
+      if (year !== calYear || month !== calMonth) continue
+      const entries = eventsByDate.get(key)
+      if (entries) entries.push(event)
+      else eventsByDate.set(key, [event])
+      const dots = recordedDates[day] ??= { routine: false, adhoc: false }
+      if (ruleModeMap.get(event.rule_id) === 'routine') {
+        dots.routine = true
+        routineCount++
+      } else {
+        dots.adhoc = true
+        adhocCount++
       }
     }
-    return { routineCount, adhocCount, total: routineCount + adhocCount }
-  }, [events, rules, calYear, calMonth])
+    return { recordedDates, eventsByDate, thisMonthStats: { routineCount, adhocCount, total: routineCount + adhocCount } }
+  }, [events, ruleModeMap, calYear, calMonth])
 
   const selectedDayRules = useMemo(() => {
-    if (!selectedDay) return []
-    return (markedDates[selectedDay] ?? []).filter((r) => r.mode === 'routine')
-  }, [markedDates, selectedDay])
+    if (!selectedDay || selectedDay > daysInMonth) return []
+    const date = new Date(calYear, calMonth, selectedDay)
+    return rules.filter((r) => r.mode === 'routine' && isRuleActiveOnDate(r.objective, r.mode, date, r.start_date, {
+      recurrenceType: r.recurrence_type,
+      recurrenceInterval: r.recurrence_interval,
+      daysOfWeek: r.days_of_week,
+      dayOfMonth: r.day_of_month,
+    }))
+  }, [rules, calYear, calMonth, daysInMonth, selectedDay])
 
   const selectedDayEvents = useMemo(() => {
     if (!selectedDay) return []
     const selectedDateKey = toLocalDateKey(new Date(calYear, calMonth, selectedDay))
-    return events.filter((event) => {
-      return getEventDateKey(event) === selectedDateKey
-    })
-  }, [events, calYear, calMonth, selectedDay])
+    return eventsByDate.get(selectedDateKey) ?? []
+  }, [eventsByDate, calYear, calMonth, selectedDay])
 
   const selectedDayRoutineEventMap = useMemo(() => {
-    const ruleModeMap = new Map(rules.map((rule) => [rule.id, rule.mode]))
     const map = new Map<string, Event>()
     for (const event of selectedDayEvents) {
       if (ruleModeMap.get(event.rule_id) === 'routine' && !map.has(event.rule_id)) {
@@ -254,16 +242,15 @@ export default function CalendarTab() {
       }
     }
     return map
-  }, [selectedDayEvents, rules])
+  }, [selectedDayEvents, ruleModeMap])
 
   const selectedDayDisplayedEvents = useMemo(() => {
     if (selectedDayRules.length === 0) return selectedDayEvents
-    const ruleModeMap = new Map(rules.map((rule) => [rule.id, rule.mode]))
     return selectedDayEvents.filter((event) => ruleModeMap.get(event.rule_id) === 'adhoc')
-  }, [selectedDayEvents, selectedDayRules.length, rules])
+  }, [selectedDayEvents, selectedDayRules.length, ruleModeMap])
 
   function renderRecordedEventCard(event: Event) {
-    const rule = rules.find((item) => item.id === event.rule_id)
+    const rule = ruleById.get(event.rule_id)
     const isRoutine = rule?.mode === 'routine'
     const accentColor = isRoutine ? Colors.orange : Colors.brand
     const accentLight = isRoutine ? Colors.orangeLighter : Colors.brandLighter
