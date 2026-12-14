@@ -1,0 +1,162 @@
+{
+  "date_jst": "2026-12-14",
+  "node": "24.13.0",
+  "client": "Prisma 5.22.0",
+  "schema": "1f1f81a7e423528b9c7bda83129316ca1ee01064",
+  "base": "40e274175350dd9946c84dbde300d251a416d88b",
+  "source_branch": "d1a980d333b9527165e38ce9378dca534d8e5b28",
+  "method": "7 independent processes. Each uses a fresh synthetic SQLite database. Exclude marker queries from totals. Compare 30 results and alternate versions for 7 timed calls after 1 warm-up. Times in ms.",
+  "fixtures": {
+    "prisma-sqlite.cjs": "0c3d6fe7b07ba889c9a32bc82b474cbaa985fc36ee84432bb27818bda8f4dd4b",
+    "fixtures.cjs": "12355830247267a73b6f54f90269abd4291bb716ed171b0d7392de0ed8a3be33"
+  },
+  "trials": [
+    {
+      "pairs": 30,
+      "oldQueries": 117,
+      "newQueries": 96,
+      "times": {
+        "home": {
+          "old": 1.6086669999999685,
+          "updated": 0.8685420000001614
+        },
+        "weekly-summary": {
+          "old": 5.720291999999972,
+          "updated": 1.0637919999999212
+        },
+        "events": {
+          "old": 13.794083999999884,
+          "updated": 7.847917000000052
+        }
+      }
+    },
+    {
+      "pairs": 30,
+      "oldQueries": 117,
+      "newQueries": 96,
+      "times": {
+        "home": {
+          "old": 1.6301670000000286,
+          "updated": 0.9090419999999995
+        },
+        "weekly-summary": {
+          "old": 5.709083000000021,
+          "updated": 1.1249169999999822
+        },
+        "events": {
+          "old": 13.601499999999987,
+          "updated": 7.5731250000000045
+        }
+      }
+    },
+    {
+      "pairs": 30,
+      "oldQueries": 117,
+      "newQueries": 96,
+      "times": {
+        "home": {
+          "old": 1.5409999999999968,
+          "updated": 0.8475839999999835
+        },
+        "weekly-summary": {
+          "old": 5.607915999999989,
+          "updated": 1.0924999999999727
+        },
+        "events": {
+          "old": 13.76075000000003,
+          "updated": 7.8097909999999615
+        }
+      }
+    },
+    {
+      "pairs": 30,
+      "oldQueries": 117,
+      "newQueries": 96,
+      "times": {
+        "home": {
+          "old": 1.6367079999999987,
+          "updated": 0.8853330000000028
+        },
+        "weekly-summary": {
+          "old": 5.713667000000044,
+          "updated": 1.087083000000007
+        },
+        "events": {
+          "old": 13.543709000000035,
+          "updated": 7.7144590000000335
+        }
+      }
+    },
+    {
+      "pairs": 30,
+      "oldQueries": 117,
+      "newQueries": 96,
+      "times": {
+        "home": {
+          "old": 1.693125000000009,
+          "updated": 0.9023750000000064
+        },
+        "weekly-summary": {
+          "old": 5.690999999999974,
+          "updated": 1.1182919999999967
+        },
+        "events": {
+          "old": 13.582583999999997,
+          "updated": 7.684417000000053
+        }
+      }
+    },
+    {
+      "pairs": 30,
+      "oldQueries": 117,
+      "newQueries": 96,
+      "times": {
+        "home": {
+          "old": 1.6682500000000005,
+          "updated": 0.8391249999999673
+        },
+        "weekly-summary": {
+          "old": 5.700125000000014,
+          "updated": 1.0995000000000346
+        },
+        "events": {
+          "old": 13.606874999999945,
+          "updated": 7.804167000000007
+        }
+      }
+    },
+    {
+      "pairs": 30,
+      "oldQueries": 117,
+      "newQueries": 96,
+      "times": {
+        "home": {
+          "old": 1.5957919999999604,
+          "updated": 0.8722500000000082
+        },
+        "weekly-summary": {
+          "old": 5.753207999999972,
+          "updated": 1.0774170000000254
+        },
+        "events": {
+          "old": 13.711250000000007,
+          "updated": 7.617750000000001
+        }
+      }
+    }
+  ],
+  "medians": {
+    "home": {
+      "old": 1.6302,
+      "updated": 0.8723
+    },
+    "weekly-summary": {
+      "old": 5.7091,
+      "updated": 1.0925
+    },
+    "events": {
+      "old": 13.6069,
+      "updated": 7.7145
+    }
+  }
+}

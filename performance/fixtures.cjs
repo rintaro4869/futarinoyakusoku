@@ -289,3 +289,4 @@ function history(n) {
 }
 
 module.exports={buildLocalSummary,mobile,inputs,service,local,history};
+module.exports.handlers = { ...routes, events: listEvents };
